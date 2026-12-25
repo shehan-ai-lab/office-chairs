@@ -5,6 +5,8 @@ desks, kick them over, and throw paper balls at them.
 
 AI-generated experiment, not production code.
 
+**[Play it in your browser](https://shehan-ai-lab.github.io/office-chairs/)** (needs a keyboard)
+
 ## Run
 
 ```bash
