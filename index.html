@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Office Chair Chase 3D</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%AA%91%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="canvas"></canvas>
+      <div id="boostFx"></div>
+      <div id="hurt"></div>
+      <canvas id="minimap" width="300" height="192"></canvas>
+
+      <div id="hud">
+        <div class="panel leaderboard">
+          <div class="panel-title">Standings</div>
+          <div id="leaderboard">Loading…</div>
+        </div>
+        <div class="center-hud">
+          <div class="lap" id="lapinfo">LAP 1/2</div>
+          <div class="hint">
+            <span><kbd>W</kbd><kbd>S</kbd> Drive</span>
+            <span><kbd>A</kbd><kbd>D</kbd> Steer</span>
+            <span><kbd>Space</kbd> Drift</span>
+            <span><kbd>Shift</kbd> Nitro ram</span>
+            <span><kbd>E</kbd> Front kick</span>
+            <span><kbd>Q</kbd> Side kick</span>
+            <span><kbd>C</kbd> Paper ball</span>
+            <span><kbd>Esc</kbd> Pause</span>
+            <span><kbd>R</kbd> Restart</span>
+            <span><kbd>M</kbd> Sound <b id="soundState">ON</b></span>
+          </div>
+        </div>
+        <div class="panel speed-panel">
+          <div class="pos" id="pos">5TH / 5</div>
+          <div class="speed" id="speed">0 km/h</div>
+          <div class="nitro"><div class="nitro-fill" id="nitroFill"></div></div>
+          <div class="nitro-label" id="nitroLabel">NITRO</div>
+          <div class="kick" id="kickState">KICKS READY</div>
+          <div class="kick paper" id="paperState">C PAPER ●●●</div>
+          <div class="kick shield" id="shieldState">SHIELD</div>
+        </div>
+      </div>
+
+      <div id="countdown"></div>
+
+      <div id="menu">
+        <div class="menu-card">
+          <div class="eyebrow">3D office chair racing</div>
+          <h1>Office Chair Chase <em>3D</em></h1>
+          <p>Pick a race mode. Click one or press <kbd>1</kbd>–<kbd>6</kbd>.</p>
+          <div class="heat-row">
+            <span class="heat-label">Difficulty</span>
+            <div class="heat" id="heat-list"></div>
+          </div>
+          <div class="modes" id="mode-list"></div>
+          <div class="garage">
+            <div class="garage-head">
+              <span class="heat-label">Garage</span>
+              <span class="career" id="careerStats">0 races · 0 wins</span>
+              <span class="coins" id="coinCount">0 coins</span>
+            </div>
+            <div class="upgrades" id="upgrade-list"></div>
+            <div class="paints-head">
+              <span class="heat-label">Paint job</span>
+              <span class="paint-hint">Buy a colour, then click to wear it.</span>
+            </div>
+            <div class="paints" id="paint-list"></div>
+            <div class="paints-head">
+              <span class="heat-label">Hat rack</span>
+              <span class="paint-hint">Buy a hat, then click to wear it.</span>
+            </div>
+            <div class="paints" id="hat-list"></div>
+          </div>
+          <p class="menu-foot">Tip: hold <kbd>W</kbd> when the countdown hits GO for a free rocket start. Blue arrows on the floor give a free turbo. Cyan gems give a shield. A shield bounces an attacker back. Steer clear of the robot vacuums.</p>
+        </div>
+      </div>
+
+      <div id="overlay">
+        <div class="overlay-card">
+          <div class="eyebrow">Race result</div>
+          <h1 id="overlay-title">Office Chair Chase</h1>
+          <p id="overlay-desc"></p>
+          <div class="overlay-stats" id="overlayStats"></div>
+          <ol class="results" id="results"></ol>
+          <div class="overlay-btns">
+            <button class="restart" id="restart">Race again <kbd>Enter</kbd></button>
+            <button class="restart secondary" id="changeMode">Change mode</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pause">
+        <div class="overlay-card pause-card">
+          <div class="eyebrow">Paused</div>
+          <h1>Take five.</h1>
+          <p>The race is frozen. Press <kbd>Esc</kbd> to jump back in.</p>
+          <div class="overlay-btns">
+            <button class="restart" id="resume">Resume <kbd>Esc</kbd></button>
+            <button class="restart secondary" id="pauseRestart">Restart <kbd>R</kbd></button>
+            <button class="restart secondary" id="pauseMenu">Change mode</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
